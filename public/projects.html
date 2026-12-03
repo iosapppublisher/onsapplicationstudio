@@ -13,17 +13,11 @@
 </head>
 <body>
   <nav class="nav"><div class="wrap nav-inner"><a class="brand" href="index.html"><img src="ons-logo.png" alt=""><span>ONS Application Studio</span></a><a class="back" href="index.html#work">Back to home</a></div></nav>
-  <main class="wrap"><section class="hero"><p class="kicker">Complete portfolio</p><h1 id="title">All projects.</h1><p>Explore our complete collection across iOS, Android, and the web.</p></section><div class="tabs" aria-label="Filter projects"></div><div class="grid" aria-live="polite"></div></main>
+  <main class="wrap"><section class="hero"><p class="kicker">Complete portfolio</p><h1>All projects.</h1><p>Explore our complete collection of apps and websites in one place.</p></section><div class="grid" aria-live="polite"></div></main>
   <footer><div class="wrap">© <span id="year"></span> ONS Application Studio</div></footer>
   <script>
-    const names={ios:'iOS',android:'Android',website:'Website'};
-    const params=new URLSearchParams(location.search);let active=names[params.get('platform')]?params.get('platform'):'ios';
-    const tabs=document.querySelector('.tabs'),grid=document.querySelector('.grid'),title=document.getElementById('title');
-    let projects=[];
-    fetch('index.html').then(response=>response.text()).then(html=>{const doc=new DOMParser().parseFromString(html,'text/html');projects=[...doc.querySelectorAll('.projects .project')];renderTabs();render()}).catch(()=>{grid.innerHTML='<div class="empty">Projects could not be loaded. Please return home and try again.</div>'});
-    function matching(key){return projects.filter(project=>project.dataset.platform.split(' ').includes(key))}
-    function renderTabs(){tabs.innerHTML='';Object.entries(names).forEach(([key,label])=>{const button=document.createElement('button');button.className=`tab${key===active?' active':''}`;button.innerHTML=`${label} <span class="count">${matching(key).length}</span>`;button.addEventListener('click',()=>{active=key;history.replaceState(null,'',`?platform=${key}`);renderTabs();render()});tabs.appendChild(button)})}
-    function render(){title.textContent=`All ${names[active]} projects.`;grid.innerHTML='';matching(active).forEach(project=>{const card=project.cloneNode(true);card.className='project';card.hidden=false;grid.appendChild(card)});document.title=`${names[active]} Projects — ONS Application Studio`}
+    const grid=document.querySelector('.grid');
+    fetch('index.html').then(response=>response.text()).then(html=>{const doc=new DOMParser().parseFromString(html,'text/html');const projects=[...doc.querySelectorAll('.projects .project')];projects.forEach(project=>{const card=project.cloneNode(true);card.className='project';card.hidden=false;grid.appendChild(card)})}).catch(()=>{grid.innerHTML='<div class="empty">Projects could not be loaded. Please return home and try again.</div>'});
     document.getElementById('year').textContent=new Date().getFullYear();
   </script>
 </body>
