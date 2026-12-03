@@ -1,17 +1,17 @@
 # ONS Application Studio
 
-Static portfolio website configured for Cloudflare Pages.
+Static portfolio website configured for Cloudflare Workers static assets.
 
-## Cloudflare Pages configuration
+## Cloudflare Workers Builds configuration
 
-- Framework preset: `None`
 - Build command: leave empty
-- Build output directory: `public`
+- Deploy command: `npx wrangler deploy`
+- Preview command: `npx wrangler preview`
 - Root directory: `/`
 
 You can also deploy with Wrangler:
 
 ```bash
-npx wrangler pages deploy public --project-name ons-application-studio
+npx wrangler deploy
 ```
 
